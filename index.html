@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garvit Real Estate Hisar | Buy, Sell, Rent & Invest</title>
+<meta name="description" content="Explore property for sale, purchase, rent and investment in Hisar, Haryana. Contact Garvit Real Estate Hisar on WhatsApp.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#10243d">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta property="og:title" content="Garvit Real Estate Hisar">
+<meta property="og:description" content="Property sale, purchase, rent and investment services in Hisar, Haryana.">
+<style>
+:root{--navy:#10243d;--blue:#2457a7;--gold:#e9b44c;--ink:#172235;--muted:#667085;--bg:#f4f6fa;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px}.brand span{color:var(--gold)}nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#e9eff8;text-decoration:none;font-size:14px}
+.hero{background:radial-gradient(circle at 80% 45%,#315b8a 0,#1e4779 28%,#10243d 72%);color:#fff;padding:58px 5%;overflow:hidden}.wrap{max-width:1150px;margin:auto}
+.hero-layout{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:25px}
+.house-scene{position:relative;min-height:260px;display:grid;place-items:center}
+.house-svg{width:min(100%,430px);filter:drop-shadow(0 18px 24px #07142666);animation:houseFloat 4s ease-in-out infinite}
+.key-float{position:absolute;right:8%;top:9%;font-size:45px;transform:rotate(-25deg);animation:keySwing 3s ease-in-out infinite;filter:drop-shadow(0 8px 8px #07142655)}
+.spark{position:absolute;color:#ffd477;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.one{left:12%;top:20%}.spark.two{right:17%;bottom:18%;animation-delay:.8s}
+@keyframes houseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes keySwing{0%,100%{transform:rotate(-25deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-8px)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.notify-panel{background:#fff;border:1px solid #e4e9f0;border-radius:14px;padding:22px;margin:35px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notify-actions{display:flex;gap:9px;flex-wrap:wrap}.notify-status{font-size:13px;color:var(--muted);margin-top:7px}
+
+.eyebrow{color:#f5ca72;font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,55px);line-height:1.08;margin:12px 0}h2{font-size:27px;margin:0 0 6px}h3{margin:8px 0}
+.hero p{color:#e3eaf4;max-width:700px}.btn,button{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.gold{background:var(--gold);color:#182338}.outline{border:1px solid #ffffff9c;color:#fff;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:white;border-radius:13px;margin:-20px auto 0;max-width:950px;position:relative;box-shadow:0 8px 25px #10243d12;text-align:center;padding:18px}
+.stats strong{display:block;color:var(--blue);font-size:25px}.stats span{color:var(--muted);font-size:13px}
+main{max-width:1150px;margin:38px auto;padding:0 5%}.muted{color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+.filters,.panel{background:#fff;border:1px solid #e4e9f0;border-radius:13px;padding:16px;margin:18px 0}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #d5dce7;border-radius:8px;width:100%;background:#fff}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;margin-top:18px}
+.card{background:#fff;border:1px solid #e4e9f0;border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #1720330a}
+.card img{width:100%;height:190px;object-fit:cover;background:#e6ebf2}.cardbody{padding:15px}.tag{font-size:11px;font-weight:bold;color:#1d4ed8;background:#e8f0ff;border-radius:20px;padding:5px 8px}
+.price{font-size:22px;font-weight:900;margin:8px 0 2px}.meta{font-size:13px;color:var(--muted)}.desc{font-size:14px;min-height:42px}
+.actions{display:flex;gap:8px;margin-top:12px}.actions a{flex:1;text-align:center;padding:10px 5px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold}
+.call{background:#eaf1ff;color:#1d4ed8}.wa{background:#e2f7e9;color:#08783e}
+.servicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin:18px 0}
+.service{background:#fff;border:1px solid #e4e9f0;border-radius:12px;padding:18px}.service p{font-size:13px;color:var(--muted);margin-bottom:0}
+#admin{margin-top:45px}.adminform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.adminform label{font-size:13px;font-weight:bold;display:grid;gap:5px}.wide{grid-column:1/-1}
+button{background:var(--gold);color:#172235}button.secondary{background:#e9eef7;color:#1d3555}button.danger{background:#ffe8e8;color:#a11}
+.hidden{display:none!important}.notice{padding:11px;border-radius:8px;background:#fff6dd;color:#795500;font-size:13px;margin:12px 0}
+.contact{background:var(--navy);color:#fff;border-radius:15px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:35px}
+footer{text-align:center;background:#0b1b2e;color:#dce6f4;padding:24px 5%;margin-top:40px;font-size:13px}
+@media(max-width:760px){.hero-layout{grid-template-columns:1fr}.house-scene{min-height:200px}.house-svg{max-width:330px}}
+@media(prefers-reduced-motion:reduce){.house-svg,.key-float,.spark{animation:none}}
+@media(max-width:650px){.filters,.adminform{grid-template-columns:1fr}.stats{padding:13px 4px}.stats strong{font-size:21px}.stats span{font-size:11px}}
+
+.social{border-top:1px solid #e8edf3;margin-top:14px;padding-top:12px}
+.social-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.like-btn{background:#fff0f1;color:#b42335;border:1px solid #ffd5da;padding:8px 12px}
+.like-btn.liked{background:#ffe0e4}
+.like-count{font-size:13px;color:var(--muted)}
+.comment-title{font-size:14px;font-weight:800;margin:14px 0 7px}
+.comment-list{display:grid;gap:8px;margin:8px 0}
+.comment-item{background:#f7f9fc;border-radius:8px;padding:9px 10px;font-size:13px}
+.comment-item strong{display:block;color:#243b5a;margin-bottom:2px}
+.comment-form{display:grid;gap:7px;margin-top:9px}
+.comment-form input,.comment-form textarea{font-size:13px;padding:9px}
+.comment-form textarea{min-height:65px;resize:vertical}
+.comment-form button{justify-self:start;padding:9px 13px}
+.comment-status{font-size:12px;color:var(--muted);margin:3px 0}
+.admin-comment{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.admin-comment p{margin:4px 0;font-size:13px}
+
+
+.admin-reply{margin-top:8px;padding:9px 10px;background:#edf5ff;border-left:3px solid #315f9b;border-radius:6px}
+.admin-reply strong{color:#244d7b}
+.reply-editor{display:grid;gap:7px;width:100%;margin-top:10px}
+.reply-editor textarea{width:100%;min-height:65px;padding:9px;border:1px solid #d7deea;border-radius:8px;font:inherit;font-size:13px}
+.reply-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reply-status{font-size:12px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<header><div class="brand">GARVIT <span>REAL ESTATE HISAR</span></div><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#properties">Properties</a><a href="#contact">Contact</a></nav></header>
+<section class="hero" id="home"><div class="wrap hero-layout">
+<div>
+<div class="eyebrow">Hisar, Haryana · Property sale, purchase, rent & investment</div>
+<h1>Unlock the door<br>to your next property.</h1>
+<p>All types of property services available. Explore listings or contact Garvit Real Estate Hisar directly for your property requirement.</p>
+<a class="btn gold" href="#properties">Explore properties</a> <a class="btn outline" href="https://wa.me/919034401162" target="_blank" rel="noopener">WhatsApp us</a>
+</div>
+<div class="house-scene" aria-label="Animated illustration of a home and key">
+<span class="spark one">✦</span><span class="spark two">✧</span><span class="key-float" aria-hidden="true">🔑</span>
+<svg class="house-svg" viewBox="0 0 480 330" role="img" aria-label="Illustration of a modern house">
+<defs><linearGradient id="roof" x1="0" x2="1"><stop stop-color="#f8cf78"/><stop offset="1" stop-color="#e9a83f"/></linearGradient><linearGradient id="wall" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8f5"/></linearGradient></defs>
+<ellipse cx="238" cy="294" rx="185" ry="17" fill="#07182b" opacity=".28"/>
+<path d="M75 155 238 35 405 155" fill="url(#roof)" stroke="#d99631" stroke-width="8" stroke-linejoin="round"/>
+<path d="M112 146 238 57 367 146V278H112Z" fill="url(#wall)" stroke="#c7d6e7" stroke-width="4"/>
+<path d="M205 278V188Q205 165 228 165H250Q273 165 273 188V278" fill="#254c77"/>
+<circle cx="257" cy="224" r="4" fill="#f4c56b"/>
+<rect x="135" y="174" width="48" height="49" rx="4" fill="#8ec4e8" stroke="#fff" stroke-width="7"/>
+<path d="M159 174V223M135 198H183" stroke="#fff" stroke-width="4"/>
+<rect x="301" y="174" width="48" height="49" rx="4" fill="#8ec4e8" stroke="#fff" stroke-width="7"/>
+<path d="M325 174V223M301 198H349" stroke="#fff" stroke-width="4"/>
+<path d="M95 278H385" stroke="#f1c46c" stroke-width="7" stroke-linecap="round"/>
+<path d="M92 278q-10-25-27-19m323 19q10-25 27-19" stroke="#8bc7a1" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg></div>
+</div></section>
+<div class="stats"><div><strong>70+</strong><span>Successful deals</span></div><div><strong>4</strong><span>Property services</span></div><div><strong>Hisar</strong><span>Local expertise</span></div></div>
+<main>
+<section id="services"><h2>Our services</h2><p class="muted">Support for your property needs.</p><div class="servicegrid">
+<div class="service">🏷️ <h3>Sale</h3><p>Assistance for selling your property.</p></div><div class="service">🏡 <h3>Purchase</h3><p>Find a home, plot or commercial space.</p></div><div class="service">🔑 <h3>Rent</h3><p>Residential and commercial rental enquiries.</p></div><div class="service">📈 <h3>Investment</h3><p>Discuss property investment opportunities.</p></div>
+</div></section>
+<section class="notify-panel" id="notifications">
+<div><h2>Get new property alerts</h2><p class="muted">Join to receive a notification when Garvit Real Estate posts a new property. You can turn alerts off anytime.</p><div id="notifyStatus" class="notify-status">Notifications are optional. Your browser will ask permission before enabling them.</div></div>
+<div class="notify-actions"><button id="enableNotify" onclick="enableNotifications()">🔔 Turn on notifications</button><button id="disableNotify" class="secondary" onclick="disableNotifications()">Turn off</button></div>
+</section>
+<section id="properties" style="margin-top:38px"><div class="section-head"><div><h2>Available properties</h2><p class="muted">Browse listings and enquire directly on WhatsApp.</p></div><span id="count" class="muted"></span></div>
+<div class="filters"><input id="search" placeholder="Search location, title or property type"><select id="purpose"><option value="">Sale or rent</option><option value="Sale">For sale</option><option value="Rent">For rent</option></select><select id="type"><option value="">All property types</option><option>Plot</option><option>House</option><option>Flat</option><option>Shop</option><option>Office</option><option>Agricultural Land</option><option>Commercial</option><option>Other</option></select><button onclick="loadListings()">Search</button></div>
+<div id="listings" class="grid"></div><p id="empty" class="panel muted">No properties are listed yet. Please contact us with your requirement.</p>
+</section>
+<section class="contact" id="contact"><div><h2>Let’s discuss your property needs</h2><p>Garvit Real Estate Hisar · Hisar, Haryana</p><strong>9034401162</strong></div><div><a class="btn gold" href="tel:+919034401162">Call now</a> <a class="btn" style="background:#dff7e9;color:#08783e" href="https://wa.me/919034401162" target="_blank" rel="noopener">WhatsApp</a></div></section>
+
+<section id="admin">
+<h2>Website administrator</h2><p class="muted">Sign in to add, update or remove property listings. Only approved admin accounts can manage listings.</p>
+<div class="panel">
+<div id="setupNotice" class="notice">Supabase connection is configured. Run the social-features SQL migration in your Supabase SQL Editor to enable likes and comments.</div>
+<div id="loginBox"><h3>Admin sign in</h3><div class="adminform"><label>Email<input id="email" type="email" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label></div><p><button onclick="signIn()">Sign in</button></p><p id="authMsg" class="muted"></p></div>
+<div id="adminBox" class="hidden">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 id="formTitle">Add a property</h3><button class="secondary" onclick="signOut()">Sign out</button></div>
+<form id="propertyForm" class="adminform">
+<input id="propertyId" type="hidden">
+<label>Property title<input id="title" required placeholder="e.g. 3 BHK independent house"></label>
+<label>Purpose<select id="pPurpose"><option>Sale</option><option>Rent</option></select></label>
+<label>Property type<select id="pType"><option>Plot</option><option>House</option><option>Flat</option><option>Shop</option><option>Office</option><option>Agricultural Land</option><option>Commercial</option><option>Other</option></select></label>
+<label>Price (₹)<input id="price" required placeholder="e.g. 45,00,000"></label>
+<label>Location / Area<input id="area" required placeholder="e.g. Sector 14, Hisar"></label>
+<label>Area / Size<input id="size" placeholder="e.g. 200 sq yd"></label>
+<label class="wide">Description<textarea id="description" rows="3" placeholder="Facing, bedrooms, road width, facilities, etc."></textarea></label>
+<label class="wide">Property photos<input id="photos" type="file" accept="image/*" multiple></label>
+<div class="wide"><button type="submit">Save property</button> <button type="button" class="secondary" onclick="resetForm()">Clear form</button></div>
+</form><p id="saveMsg" class="muted"></p><h3>Your listings</h3><div id="adminListings"></div><h3 style="margin-top:25px">Visitor comments</h3><p class="muted">Review comments posted on your property listings and remove unwanted ones.</p><div id="adminComments"></div>
+</div></div>
+</section>
+</main>
+<footer>© <span id="year"></span> Garvit Real Estate Hisar · Hisar, Haryana · Call / WhatsApp 9034401162</footer>
+
+<!-- Supabase browser SDK. Configure the two values below after creating your free Supabase project. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://yflsojafgmvedwkyfvak.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_GfcxZGu4ekkxRyULZWrZBg_kdN83_M9";
+const VAPID_PUBLIC_KEY = "PASTE_YOUR_VAPID_PUBLIC_KEY";
+const PHONE = "919034401162";
+let db = null, editing = false;
+if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("PASTE_")) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  document.getElementById("setupNotice").classList.add("hidden");
+  db.auth.onAuthStateChange((_event, session) => { void updateAdminAccess(session); });
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+function escapeHtml(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function updateAdminAccess(session){
+ const login=document.getElementById("loginBox"), box=document.getElementById("adminBox"), msg=document.getElementById("authMsg");
+ if(!session){window.isGreAdmin=false;login.classList.remove("hidden");box.classList.add("hidden");return;}
+ const {data,error}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ const allowed=!error && !!data;window.isGreAdmin=allowed;
+ login.classList.toggle("hidden",allowed);box.classList.toggle("hidden",!allowed);
+ if(allowed){msg.textContent="Admin access verified.";await loadAdminListings();await loadAdminComments();}
+ else{msg.textContent="This account is not authorized to manage this website. Only the owner-approved admin account can manage listings.";}
+}
+function urlBase64ToUint8Array(base64String){
+ const padding="=".repeat((4-base64String.length%4)%4);
+ const base64=(base64String+padding).replace(/-/g,"+").replace(/_/g,"/");
+ const raw=atob(base64);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+async function enableNotifications(){
+ const status=document.getElementById("notifyStatus");
+ if(!db){status.textContent="Notifications are not configured yet. Website setup must be completed first.";return;}
+ if(!("serviceWorker" in navigator) || !("PushManager" in window)){status.textContent="This browser does not support web push notifications.";return;}
+ if(VAPID_PUBLIC_KEY.startsWith("PASTE_")){status.textContent="Notification setup is pending: the VAPID public key must be added by the website owner.";return;}
+ try{
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted"){status.textContent="Notifications were not enabled. You can allow them later in browser settings.";return;}
+  const registration=await navigator.serviceWorker.register("./sw.js");
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+  const {error}=await db.from("push_subscriptions").upsert({endpoint:subscription.endpoint,subscription:subscription.toJSON()},{onConflict:"endpoint"});
+  if(error)throw error;
+  status.textContent="Notifications are on for this browser. You can turn them off anytime.";
+ }catch(err){status.textContent="Could not enable notifications: "+(err.message||"Please try again.");}
+}
+async function disableNotifications(){
+ const status=document.getElementById("notifyStatus");
+ try{
+  if(!("serviceWorker" in navigator)){status.textContent="No browser notification subscription was found.";return;}
+  const registration=await navigator.serviceWorker.getRegistration("./");
+  const subscription=registration?await registration.pushManager.getSubscription():null;
+  if(subscription){
+   if(db)await db.from("push_subscriptions").delete().eq("endpoint",subscription.endpoint);
+   await subscription.unsubscribe();
+  }
+  status.textContent="Notifications are turned off for this browser. You can turn them on again anytime.";
+ }catch(err){status.textContent="Could not turn off notifications: "+(err.message||"Please use your browser notification settings.");}
+}
+
+function waLink(p){const msg=`Hello Garvit Real Estate Hisar, I am interested in this property: ${p.title}. Price: ₹${p.price}. Location: ${p.area}. Please share more details.`;return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;}
+function propertyCard(p){
+ const id=escapeHtml(p.id);
+ const image=(p.image_urls&&p.image_urls[0])?`<img src="${escapeHtml(p.image_urls[0])}" alt="${escapeHtml(p.title)}">`:`<div style="height:190px;display:grid;place-items:center;background:#e6ebf2;color:#68778b">Property photo</div>`;
+ return `<article class="card">${image}<div class="cardbody"><span class="tag">${p.purpose==="Rent"?"FOR RENT":"FOR SALE"} · ${escapeHtml(p.property_type)}</span><div class="price">₹${escapeHtml(p.price)}</div><strong>${escapeHtml(p.title)}</strong><div class="meta">📍 ${escapeHtml(p.area)} ${p.size?" · "+escapeHtml(p.size):""}</div><p class="desc">${escapeHtml(p.description||"Contact us for more information.")}</p><div class="actions"><a class="call" href="tel:+${PHONE}">Call</a><a class="wa" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp enquiry</a></div>
+ <div class="social"><div class="social-top"><button class="like-btn" type="button" data-like="${id}">♥ Like</button><span class="like-count" id="like-count-${id}">Loading likes…</span></div>
+ <div class="comment-title">Comments</div><div class="comment-list" id="comments-${id}"><span class="muted">Loading comments…</span></div>
+ <form class="comment-form" data-comment-form="${id}"><input name="visitor_name" maxlength="60" placeholder="Your name" required><textarea name="comment_text" maxlength="1000" placeholder="Write a comment…" required></textarea><button type="submit">Post comment</button><div class="comment-status" id="comment-status-${id}" aria-live="polite"></div></form>
+ </div></div></article>`;
+}
+async function loadListings(){
+ const root=document.getElementById("listings");root.innerHTML="";
+ if(!db){document.getElementById("empty").style.display="block";document.getElementById("count").textContent="";return;}
+ const {data,error}=await db.from("properties").select("*").eq("is_published",true).order("created_at",{ascending:false});
+ if(error){document.getElementById("empty").style.display="block";document.getElementById("empty").textContent="Listings could not be loaded right now.";return;}
+ const q=document.getElementById("search").value.toLowerCase(),purpose=document.getElementById("purpose").value,type=document.getElementById("type").value;
+ const rows=(data||[]).filter(p=>(!purpose||p.purpose===purpose)&&(!type||p.property_type===type)&&(!q||[p.title,p.area,p.property_type,p.description].join(" ").toLowerCase().includes(q)));
+ document.getElementById("count").textContent=`${rows.length} properties`;document.getElementById("empty").style.display=rows.length?"none":"block";
+ rows.forEach(p=>root.insertAdjacentHTML("beforeend",propertyCard(p)));
+ rows.forEach(p=>loadSocialForProperty(p.id));
+}
+
+const likedPropertyIds = new Set();
+function getVisitorId(){
+ const key="greh_visitor_id";
+ let id=localStorage.getItem(key);
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2)));localStorage.setItem(key,id);}
+ return id;
+}
+async function loadSocialForProperty(propertyId){
+ const countEl=document.getElementById("like-count-"+propertyId);
+ const commentsEl=document.getElementById("comments-"+propertyId);
+ if(!db){if(countEl)countEl.textContent="Likes unavailable";if(commentsEl)commentsEl.textContent="Comments unavailable";return;}
+ const [{count,error:likeError},{data:comments,error:commentError}]=await Promise.all([
+  db.from("property_likes").select("id",{count:"exact",head:true}).eq("property_id",propertyId),
+  db.from("property_comments").select("id,visitor_name,comment_text,admin_reply,admin_reply_at,created_at").eq("property_id",propertyId).order("created_at",{ascending:false}).limit(30)
+ ]);
+ if(countEl)countEl.textContent=likeError?"Likes unavailable":`${count||0} ${(count||0)===1?"like":"likes"}`;
+ if(commentsEl){
+  if(commentError){commentsEl.textContent="Comments could not be loaded.";}
+  else if(!comments||!comments.length){commentsEl.innerHTML='<span class="muted">Be the first to comment.</span>';}
+  else{commentsEl.innerHTML=comments.map(c=>`<div class="comment-item"><strong>${escapeHtml(c.visitor_name)}</strong><div>${escapeHtml(c.comment_text)}</div>${c.admin_reply?`<div class="admin-reply"><strong>Garvit Real Estate Hisar replied</strong><div>${escapeHtml(c.admin_reply)}</div></div>`:""}</div>`).join("");}
+ }
+ const likeButton=document.querySelector(`[data-like="${CSS.escape(propertyId)}"]`);
+ if(likeButton && likedPropertyIds.has(propertyId)){likeButton.classList.add("liked");likeButton.textContent="♥ Liked";}
+}
+async function likeProperty(propertyId){
+ if(!db)return;
+ const button=document.querySelector(`[data-like="${CSS.escape(propertyId)}"]`);
+ if(likedPropertyIds.has(propertyId)){if(button)button.textContent="♥ Liked";return;}
+ if(button)button.disabled=true;
+ const {error}=await db.from("property_likes").insert({property_id:propertyId,visitor_id:getVisitorId()});
+ if(error && error.code!=="23505"){
+  alert("Your like could not be saved. Please try again.");
+ }else{
+  likedPropertyIds.add(propertyId);
+  if(button){button.classList.add("liked");button.textContent="♥ Liked";}
+  const countEl=document.getElementById("like-count-"+propertyId);
+  if(countEl){const n=parseInt(countEl.textContent,10);countEl.textContent=`${Number.isFinite(n)?n+(error?0:1):0} likes`;}
+ }
+ if(button)button.disabled=false;
+}
+async function postComment(propertyId,form){
+ const status=document.getElementById("comment-status-"+propertyId);
+ const name=form.elements.visitor_name.value.trim();
+ const body=form.elements.comment_text.value.trim();
+ if(!name||!body){status.textContent="Please enter your name and comment.";return;}
+ if(name.length>60||body.length>1000){status.textContent="Name or comment is too long.";return;}
+ status.textContent="Posting…";
+ const {error}=await db.from("property_comments").insert({property_id:propertyId,visitor_name:name,comment_text:body});
+ if(error){status.textContent="Could not post comment. Please try again.";return;}
+ form.reset();status.textContent="Your comment has been posted.";
+ await loadSocialForProperty(propertyId);
+}
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-like]");
+ if(button)likeProperty(button.dataset.like);
+});
+document.addEventListener("submit",e=>{
+ const form=e.target.closest("[data-comment-form]");
+ if(!form)return;
+ e.preventDefault();
+ postComment(form.dataset.commentForm,form);
+});
+async function loadAdminComments(){
+ const root=document.getElementById("adminComments");
+ if(!root||!db)return;
+ root.textContent="Loading comments…";
+ const {data,error}=await db.from("property_comments").select("id,property_id,visitor_name,comment_text,admin_reply,created_at,properties(title)").order("created_at",{ascending:false}).limit(200);
+ if(error){root.textContent="Could not load comments: "+error.message;return;}
+ root.innerHTML="";
+ if(!data||!data.length){root.innerHTML='<p class="muted">No comments have been posted yet.</p>';return;}
+ data.forEach(c=>{
+  const item=document.createElement("div");item.className="panel admin-comment";
+  const info=document.createElement("div");
+  const heading=document.createElement("strong");heading.textContent=c.visitor_name+" · "+(c.properties?.title||"Property");
+  const body=document.createElement("p");body.textContent=c.comment_text;
+  const date=document.createElement("small");date.className="muted";date.textContent=new Date(c.created_at).toLocaleString();
+  info.append(heading,body,date);
+  const editor=document.createElement("div");editor.className="reply-editor";
+  const label=document.createElement("label");label.textContent="Your reply (visible to everyone)";
+  const area=document.createElement("textarea");area.maxLength=1000;area.placeholder="Write a reply as Garvit Real Estate Hisar…";area.value=c.admin_reply||"";
+  const actions=document.createElement("div");actions.className="reply-actions";
+  const save=document.createElement("button");save.type="button";save.textContent=c.admin_reply?"Update reply":"Post reply";save.onclick=()=>saveCommentReply(c.id,area,save,status);
+  const status=document.createElement("span");status.className="reply-status";status.id="reply-status-"+c.id;
+  actions.append(save,status);editor.append(label,area,actions);
+  const del=document.createElement("button");del.className="danger";del.type="button";del.textContent="Delete comment";del.onclick=()=>deleteComment(c.id);
+  item.append(info,editor,del);root.appendChild(item);
+ });
+}
+async function saveCommentReply(commentId,area,button,status){
+ const reply=area.value.trim();
+ if(reply.length>1000){status.textContent="Reply must be 1,000 characters or fewer.";return;}
+ button.disabled=true;status.textContent="Saving…";
+ const {error}=await db.from("property_comments").update({admin_reply:reply||null,admin_reply_at:reply?new Date().toISOString():null}).eq("id",commentId);
+ button.disabled=false;
+ if(error){status.textContent="Could not save reply: "+error.message;return;}
+ status.textContent="Reply saved and visible on the property listing.";
+ button.textContent=reply?"Update reply":"Post reply";
+ await loadListings();
+}
+async function deleteComment(commentId){
+ if(!confirm("Delete this visitor comment?"))return;
+ const {error}=await db.from("property_comments").delete().eq("id",commentId);
+ if(error){alert("Could not delete comment: "+error.message);return;}
+ await loadAdminComments();await loadListings();
+}
+
+async function signIn(){
+ if(!db)return;const email=document.getElementById("email").value,password=document.getElementById("password").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){document.getElementById("authMsg").textContent=error.message;return;}
+ await updateAdminAccess(data.session);
+}
+async function signOut(){if(db)await db.auth.signOut();document.getElementById("adminBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");}
+function resetForm(){document.getElementById("propertyForm").reset();document.getElementById("propertyId").value="";document.getElementById("formTitle").textContent="Add a property";editing=false;}
+document.getElementById("propertyForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!db)return;const {data:{session}}=await db.auth.getSession();if(!session){return;}const {data:adminCheck}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(!adminCheck){document.getElementById("saveMsg").textContent="Admin permission required.";return;}const msg=document.getElementById("saveMsg");msg.textContent="Saving...";
+ const id=document.getElementById("propertyId").value;
+ const row={title:document.getElementById("title").value.trim(),purpose:document.getElementById("pPurpose").value,property_type:document.getElementById("pType").value,price:document.getElementById("price").value.trim(),area:document.getElementById("area").value.trim(),size:document.getElementById("size").value.trim(),description:document.getElementById("description").value.trim(),is_published:true};
+ const urls=[];const files=[...document.getElementById("photos").files];
+ for(const f of files){const ext=f.name.split(".").pop().toLowerCase(),path=`${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from("property-photos").upload(path,f,{upsert:false});if(error){msg.textContent="Photo upload error: "+error.message;return;}const {data}=db.storage.from("property-photos").getPublicUrl(path);urls.push(data.publicUrl);}
+ if(urls.length)row.image_urls=urls;
+ let result;
+ if(id){result=await db.from("properties").update(row).eq("id",id);}else{result=await db.from("properties").insert(row);}
+ if(result.error){msg.textContent="Could not save: "+result.error.message;return;}
+ msg.textContent="Property saved successfully."; 
+ if(!id && db){ try { const {data:{session}}=await db.auth.getSession(); if(session) await db.functions.invoke("send-property-alert",{body:{title:row.title,price:row.price,area:row.area,purpose:row.purpose}}); } catch(pushErr){ console.warn("Notification dispatch was not completed",pushErr); } }
+ resetForm();await loadListings();await loadAdminListings();
+});
+async function loadAdminListings(){
+ if(!db)return;const root=document.getElementById("adminListings");root.innerHTML="Loading...";
+ const {data,error}=await db.from("properties").select("*").order("created_at",{ascending:false});
+ if(error){root.textContent=error.message;return;}root.innerHTML="";
+ (data||[]).forEach(p=>{const div=document.createElement("div");div.className="panel";div.innerHTML=`<strong>${escapeHtml(p.title)}</strong> · ₹${escapeHtml(p.price)} · ${escapeHtml(p.area)} <span class="muted">(${p.is_published?"Published":"Hidden"})</span><br><button class="secondary" data-edit="${p.id}">Edit</button> <button class="danger" data-delete="${p.id}">Delete</button>`;root.appendChild(div);});
+ root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProperty(data.find(p=>p.id===b.dataset.edit)));
+ root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProperty(b.dataset.delete));
+}
+function editProperty(p){if(!p)return;document.getElementById("propertyId").value=p.id;for(const [id,key] of [["title","title"],["pPurpose","purpose"],["pType","property_type"],["price","price"],["area","area"],["size","size"],["description","description"]])document.getElementById(id).value=p[key]||"";document.getElementById("formTitle").textContent="Edit property";document.getElementById("saveMsg").textContent="Choose new photos only if you want to add photos; existing photos remain.";window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"});}
+async function deleteProperty(id){const {data:{session}}=await db.auth.getSession();if(!session)return;const {data:adminCheck}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(!adminCheck){alert("Admin permission required.");return;}if(!confirm("Delete this property listing?"))return;const {error}=await db.from("properties").delete().eq("id",id);if(error)alert(error.message);else{await loadListings();await loadAdminListings();}}
+loadListings();
+</script>
+</body></html>
