@@ -1,2 +1,2 @@
 # garvit-real-estate-hisar
-Garvit reaGarvit Real Estate  Official Website
+Garvit Real Estate  Official Website
