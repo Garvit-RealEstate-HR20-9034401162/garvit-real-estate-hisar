@@ -369,5 +369,14 @@ async function loadAdminListings(){
 function editProperty(p){if(!p)return;document.getElementById("propertyId").value=p.id;for(const [id,key] of [["title","title"],["pPurpose","purpose"],["pType","property_type"],["price","price"],["area","area"],["size","size"],["description","description"]])document.getElementById(id).value=p[key]||"";document.getElementById("formTitle").textContent="Edit property";document.getElementById("saveMsg").textContent="Choose new photos only if you want to add photos; existing photos remain.";window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"});}
 async function deleteProperty(id){const {data:{session}}=await db.auth.getSession();if(!session)return;const {data:adminCheck}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(!adminCheck){alert("Admin permission required.");return;}if(!confirm("Delete this property listing?"))return;const {error}=await db.from("properties").delete().eq("id",id);if(error)alert(error.message);else{await loadListings();await loadAdminListings();}}
 loadListings();
-</script>
+</script><div style="text-align:center;padding:20px;margin:15px 0;">
+  <h3>Connect With Garvit Real Estate</h3>
+  <a href="https://www.instagram.com/garvit.real.estate.services?avpt=MWhia201ejA4c2Zicg==" target="_blank" rel="noopener noreferrer">
+    📸 Follow us on Instagram
+  </a>
+  <br><br>
+  <a href="https://chat.whatsapp.com/Lx0HCCszYjS1ZUZCYbcYoj" target="_blank" rel="noopener noreferrer">
+    💬 Join our WhatsApp Group
+  </a>
+</div>
 </body></html>
