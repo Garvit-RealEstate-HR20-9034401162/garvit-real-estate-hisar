@@ -188,7 +188,8 @@ async function enableNotifications(){
   const permission=await Notification.requestPermission();
   if(permission!=="granted"){status.textContent="Notifications were not enabled. You can allow them later in browser settings.";return;}
   const registration=await navigator.serviceWorker.register("./sw.js");
-  let subscription=await registration.pushManager.getSubscription();
+  let subscription=await regi<label class="wide">Property video (optional, max 100 MB)<input id="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>stration.pushManager.getSubscription();
+   <label class="wide"><input id="removeVideo" type="checkbox"> Remove existing video</label>
   if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
   const {error}=await db.from("push_subscriptions").upsert({endpoint:subscription.endpoint,subscription:subscription.toJSON()},{onConflict:"endpoint"});
   if(error)throw error;
@@ -371,6 +372,9 @@ if(videoFile){
   const {data:videoData}=db.storage.from("property-videos").getPublicUrl(videoPath);
   row.video_url=videoData.publicUrl;
       }
+  if(document.getElementById("removeVideo").checked && !videoFile){
+  row.video_url=null;
+  }
  for(const f of files){const ext=f.name.split(".").pop().toLowerCase(),path=`${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from("property-photos").upload(path,f,{upsert:false});if(error){msg.textContent="Photo upload error: "+error.message;return;}const {data}=db.storage.from("property-photos").getPublicUrl(path);urls.push(data.publicUrl);}
  if(urls.length)row.image_urls=urls;
  let result;
@@ -388,7 +392,7 @@ async function loadAdminListings(){
  root.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProperty(data.find(p=>p.id===b.dataset.edit)));
  root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProperty(b.dataset.delete));
 }
-function editProperty(p){if(!p)return;document.getElementById("propertyId").value=p.id;for(const [id,key] of [["title","title"],["pPurpose","purpose"],["pType","property_type"],["price","price"],["area","area"],["size","size"],["description","description"]])document.getElementById(id).value=p[key]||"";document.getElementById("formTitle").textContent="Edit property";document.getElementById("saveMsg").textContent="Choose new photos only if you want to add photos; existing photos remain.";window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"});}
+function editProperty(p){if(!p)return;document.getElementById("propertyId").value=p.id;for(const [id,key] of [["title","title"],["pPurpose","purpose"],["pType","property_type"],["price","price"],["area","area"],["size","size"],["description","description"]])document.getElementById(id).value=p[key]||"";document.getElementById("formTitle").textContent="Edit property";document.getElementById("removeVideo").checked=false;document.getElementById("saveMsg").textContent="Choose new photos only if you want to add photos; existing photos remain.";window.scrollTo({top:document.getElementById("admin").offsetTop,behavior:"smooth"});}
 async function deleteProperty(id){const {data:{session}}=await db.auth.getSession();if(!session)return;const {data:adminCheck}=await db.from("site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(!adminCheck){alert("Admin permission required.");return;}if(!confirm("Delete this property listing?"))return;const {error}=await db.from("properties").delete().eq("id",id);if(error)alert(error.message);else{await loadListings();await loadAdminListings();}}
 loadListings();
 </script><div style="text-align:center;padding:20px;margin:15px 0;">
