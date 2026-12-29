@@ -213,7 +213,8 @@ function waLink(p){const msg=`Hello Garvit Real Estate Hisar, I am interested in
 function propertyCard(p){
  const id=escapeHtml(p.id);
  const image=(p.image_urls&&p.image_urls[0])?`<img src="${escapeHtml(p.image_urls[0])}" alt="${escapeHtml(p.title)}">`:`<div style="height:190px;display:grid;place-items:center;background:#e6ebf2;color:#68778b">Property photo</div>`;
- return `<article class="card">${image}<div class="cardbody"><span class="tag">${p.purpose==="Rent"?"FOR RENT":"FOR SALE"} · ${escapeHtml(p.property_type)}</span><div class="price">₹${escapeHtml(p.price)}</div><strong>${escapeHtml(p.title)}</strong><div class="meta">📍 ${escapeHtml(p.area)} ${p.size?" · "+escapeHtml(p.size):""}</div><p class="desc">${escapeHtml(p.description||"Contact us for more information.")}</p><div class="actions"><a class="call" href="tel:+${PHONE}">Call</a><a class="wa" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp enquiry</a></div>
+   const video=p.video_url?`<video controls playsinline preload="metadata" style="width:100%;max-height:280px;background:#111;display:block" src="${escapeHtml(p.video_url)}">Your browser does not support video.</video>`:"";
+ return `<article class="card">${image}${video}<div class="cardbody"><span class="tag">${p.purpose==="Rent"?"FOR RENT":"FOR SALE"} · ${escapeHtml(p.property_type)}</span><div class="price">₹${escapeHtml(p.price)}</div><strong>${escapeHtml(p.title)}</strong><div class="meta">📍 ${escapeHtml(p.area)} ${p.size?" · "+escapeHtml(p.size):""}</div><p class="desc">${escapeHtml(p.description||"Contact us for more information.")}</p><div class="actions"><a class="call" href="tel:+${PHONE}">Call</a><a class="wa" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp enquiry</a></div>
  <div class="social"><div class="social-top"><button class="like-btn" type="button" data-like="${id}">♥ Like</button><span class="like-count" id="like-count-${id}">Loading likes…</span></div>
  <div class="comment-title">Comments</div><div class="comment-list" id="comments-${id}"><span class="muted">Loading comments…</span></div>
  <form class="comment-form" data-comment-form="${id}"><input name="visitor_name" maxlength="60" placeholder="Your name" required><textarea name="comment_text" maxlength="1000" placeholder="Write a comment…" required></textarea><button type="submit">Post comment</button><div class="comment-status" id="comment-status-${id}" aria-live="polite"></div></form>
@@ -350,6 +351,26 @@ document.getElementById("propertyForm").addEventListener("submit",async e=>{
  const id=document.getElementById("propertyId").value;
  const row={title:document.getElementById("title").value.trim(),purpose:document.getElementById("pPurpose").value,property_type:document.getElementById("pType").value,price:document.getElementById("price").value.trim(),area:document.getElementById("area").value.trim(),size:document.getElementById("size").value.trim(),description:document.getElementById("description").value.trim(),is_published:true};
  const urls=[];const files=[...document.getElementById("photos").files];
+  const videoFile=document.getElementById("video").files[0];
+if(videoFile){
+  if(videoFile.size>100*1024*1024){
+    msg.textContent="Video must be 100 MB or smaller.";
+    return;
+  }
+  if(!["video/mp4","video/webm","video/quicktime"].includes(videoFile.type)){
+    msg.textContent="Please select MP4, WebM or MOV video.";
+    return;
+  }
+  const ext=videoFile.name.split(".").pop().toLowerCase();
+  const videoPath=`${crypto.randomUUID()}.${ext}`;
+  const {error:videoError}=await db.storage.from("property-videos").upload(videoPath,videoFile,{upsert:false,contentType:videoFile.type});
+  if(videoError){
+    msg.textContent="Video upload error: "+videoError.message;
+    return;
+  }
+  const {data:videoData}=db.storage.from("property-videos").getPublicUrl(videoPath);
+  row.video_url=videoData.publicUrl;
+      }
  for(const f of files){const ext=f.name.split(".").pop().toLowerCase(),path=`${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from("property-photos").upload(path,f,{upsert:false});if(error){msg.textContent="Photo upload error: "+error.message;return;}const {data}=db.storage.from("property-photos").getPublicUrl(path);urls.push(data.publicUrl);}
  if(urls.length)row.image_urls=urls;
  let result;
