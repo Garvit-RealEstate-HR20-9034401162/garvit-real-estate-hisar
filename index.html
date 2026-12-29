@@ -142,6 +142,7 @@ footer{text-align:center;background:#0b1b2e;color:#dce6f4;padding:24px 5%;margin
 <label class="wide">Description<textarea id="description" rows="3" placeholder="Facing, bedrooms, road width, facilities, etc."></textarea></label>
 <label class="wide">Property photos<input id="photos" type="file" accept="image/*" multiple></label>
   <label class="wide">Property video (optional, max 100 MB)<input id="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+  <label class="wide"><input id="removeVideo" type="checkbox"> Remove existing video</label>
 <div class="wide"><button type="submit">Save property</button> <button type="button" class="secondary" onclick="resetForm()">Clear form</button></div>
 </form><p id="saveMsg" class="muted"></p><h3>Your listings</h3><div id="adminListings"></div><h3 style="margin-top:25px">Visitor comments</h3><p class="muted">Review comments posted on your property listings and remove unwanted ones.</p><div id="adminComments"></div>
 </div></div>
@@ -188,8 +189,8 @@ async function enableNotifications(){
   const permission=await Notification.requestPermission();
   if(permission!=="granted"){status.textContent="Notifications were not enabled. You can allow them later in browser settings.";return;}
   const registration=await navigator.serviceWorker.register("./sw.js");
-  let subscription=await regi<label class="wide">Property video (optional, max 100 MB)<input id="video" type="file" accept="video/mp4,video/webm,video/quicktime"></label>stration.pushManager.getSubscription();
-   <label class="wide"><input id="removeVideo" type="checkbox"> Remove existing video</label>
+
+   let subscription=await registration.pushManager.getSubscription();
   if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
   const {error}=await db.from("push_subscriptions").upsert({endpoint:subscription.endpoint,subscription:subscription.toJSON()},{onConflict:"endpoint"});
   if(error)throw error;
